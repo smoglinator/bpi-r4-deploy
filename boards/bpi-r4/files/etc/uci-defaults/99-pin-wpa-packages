@@ -1,0 +1,26 @@
+#!/bin/sh
+# Keep the WPA control utility and daemon on the versions shipped in this image.
+# Exact APK world constraints prevent a plain `apk upgrade` from replacing them.
+
+world=/etc/apk/world
+[ -f "$world" ] || exit 0
+
+for pkg in wpa-cli wpad-openssl; do
+	installed="$(apk info -v "$pkg" 2>/dev/null | sed -n "s/^${pkg}-//p" | head -n 1)"
+	[ -n "$installed" ] || continue
+
+	tmp="$(mktemp)" || exit 1
+	awk -v pkg="$pkg" -v version="$installed" '
+		$0 == pkg || index($0, pkg "=") == 1 {
+			if (!done) print pkg "=" version
+			done = 1
+			next
+		}
+		{ print }
+		END { if (!done) print pkg "=" version }
+	' "$world" > "$tmp" || { rm -f "$tmp"; exit 1; }
+	cat "$tmp" > "$world"
+	rm -f "$tmp"
+done
+
+exit 0
