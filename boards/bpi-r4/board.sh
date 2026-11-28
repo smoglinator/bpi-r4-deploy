@@ -1,8 +1,6 @@
 # Banana Pi BPI-R4 (4 GB, 8 GB, PoE), sourced by build.sh.
 
 # common/patches/wifi/ patches this board takes (standard variant only).
-# Ivan Mironov's mt76 tx_power patch (for BE14 cards with a bad EEPROM) is
-# left out here.
 WIFI_PATCHES="
 	mac80211/0999-fix-mac80211-btwt-ap-mode-he-btwt-supported.patch
 	hostapd/0264-wpa_s-add-btwt-join-command.patch
