@@ -41,6 +41,8 @@ bash ../mtk-openwrt-feeds/autobuild/unified/autobuild.sh "$PROFILE" prepare
 board_tree
 add_packages
 add_files
+# GitHub's contents API creates files as non-executable; UCI defaults must be executable.
+[ ! -f files/etc/uci-defaults/99-pin-wpa-packages ] || chmod 755 files/etc/uci-defaults/99-pin-wpa-packages
 board_packages
 
 ./scripts/feeds update -a
@@ -49,7 +51,7 @@ board_packages
 board_after_feeds
 add_after_feeds
 
-\cp "$REPO/boards/$BOARD/configs/$VARIANT.config" .config
+\\cp "$REPO/boards/$BOARD/configs/$VARIANT.config" .config
 make defconfig
 add_config
 board_config
