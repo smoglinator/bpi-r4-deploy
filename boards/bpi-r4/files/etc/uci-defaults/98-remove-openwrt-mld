@@ -1,0 +1,14 @@
+#!/bin/sh
+# Remove only the unwanted MLD access point from the initial wireless config.
+# Existing SSIDs, encryption modes, and passwords are left unchanged.
+
+sections="$(uci -q show wireless | sed -n "s/^wireless\\.\\([^.=]*\\)\\.ssid='OpenWrt-MLD'$/\\1/p")"
+
+[ -n "$sections" ] || exit 0
+
+for section in $sections; do
+	uci -q delete "wireless.$section"
+done
+
+uci commit wireless
+exit 0
